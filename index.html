@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SanRemes — Free AI Agent App for Windows</title>
+<meta name="description" content="SanRemes is a free AI agent app for Windows. Tell it what you want in plain words — it applies for jobs, writes, researches, codes, and manages your work. No subscription, no paid AI key needed.">
+<meta property="og:title" content="SanRemes — Your own team of AI assistants. Free.">
+<meta property="og:description" content="A free AI agent app for Windows. Job applications, writing, research, coding and more — done for you. Made for students and job seekers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236c5ce7'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#111827; --card:#161b22; --card2:#1c2330;
+    --text:#f0f6fc; --muted:#9aa7b8; --muted2:#7d8aa0;
+    --accent:#6c5ce7; --accent2:#a55eea; --green:#3fb950; --border:#262d38;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff}
+  .nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:700;font-size:15px;padding:11px 22px;cursor:pointer;border:0;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 20px rgba(108,92,231,.35)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-small{padding:8px 16px;font-size:14px}
+  /* Hero */
+  .hero{padding:88px 0 64px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--muted);margin-bottom:24px}
+  .pill b{color:var(--green);font-weight:700}
+  .hero h1{font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:820px;margin:0 auto 20px}
+  .hero h1 span{background:linear-gradient(135deg,#a78bfa,#6c5ce7 55%,#00cec9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:18.5px;color:var(--muted);max-width:660px;margin:0 auto 32px}
+  .dl-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .dl-note{margin-top:14px;font-size:13.5px;color:var(--muted2)}
+  .dl-note b{color:var(--muted)}
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;text-align:center}
+  .stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{font-size:13.5px;color:var(--muted);margin-top:2px}
+  /* Sections */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
+  .sec-head p{color:var(--muted);font-size:16.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
+  .card h3{font-size:17.5px;margin:14px 0 8px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);border:1px solid var(--border)}
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
+  .step .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:14px}
+  .step h3{font-size:16.5px;margin-bottom:6px}
+  .step p{font-size:14.5px;color:var(--muted)}
+  /* Tech */
+  .tech{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600}
+  .chip small{color:var(--muted);font-weight:500}
+  /* Download */
+  .os-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .os-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;position:relative}
+  .os-card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), 0 10px 30px rgba(108,92,231,.18)}
+  .os-card .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
+  .os-card .os-ico{font-size:34px;margin-bottom:8px}
+  .os-card h3{font-size:18px;margin-bottom:4px}
+  .os-card p{font-size:14px;color:var(--muted);margin-bottom:18px;min-height:42px}
+  .os-card .btn{width:100%}
+  .os-card.disabled{opacity:.75}
+  /* FAQ */
+  .faq{max-width:720px;margin:0 auto}
+  .faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:right;color:var(--muted);font-size:19px;line-height:1}
+  .faq details[open ] summary::after{content:"–"}
+  .faq p{margin-top:10px;font-size:14.5px;color:var(--muted)}
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .grid,.steps,.os-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .hero{padding:64px 0 48px}
+    section{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">S</span>SanRemes</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#tech">Technology</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#download">Download free</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="wrap hero">
+    <div class="pill"><b>● v0.1.37 out now</b> · Free forever · Windows</div>
+    <h1>Your own team of AI assistants. <span>Free.</span></h1>
+    <p>SanRemes is a free AI agent app for Windows. Tell it what you want in plain words — it applies for jobs, writes, researches, codes, and manages your work. No subscription. No paid AI key needed.</p>
+    <div class="dl-row">
+      <a id="heroDownload" class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/download/v0.1.37/SanRemes-0.1.37-setup.exe">⬇ Download for Windows</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <p class="dl-note"><b>Free forever.</b> Windows 10 / 11, 64-bit · Version 0.1.37 · No account needed to try it</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">301</div><div class="l">AI bot templates</div></div>
+      <div class="stat"><div class="n">17</div><div class="l">Specialist systems</div></div>
+      <div class="stat"><div class="n">₹0</div><div class="l">Forever, no subscription</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Runs on your laptop</div></div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>One app, a whole team</h2>
+        <p>Pick a specialist bot, describe the job, and watch it work — while you stay in control.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">💼</div><h3>Job Bot — applies for jobs</h3><p>Your job-hunting assistant. It finds matching roles and applies for you, and hands tricky steps like CAPTCHAs back to you instead of guessing.</p></div>
+        <div class="card"><div class="ico">🤖</div><h3>301 bots, ready to work</h3><p>Writing, research, coding, marketing, data, design and more — 18 built-in bots plus 283 ready-made templates for real agency work.</p></div>
+        <div class="card"><div class="ico">🏢</div><h3>Company workspace</h3><p>Build a team of AI specialists that work together on a project — a developer, a researcher, a reviewer — in a VS Code-style workspace with a live status bar.</p></div>
+        <div class="card"><div class="ico">🧠</div><h3>Your choice of AI brain</h3><p>Runs on Copilot Free by default — no card, no paid key. Also works with Groq, Gemini, Claude and OpenAI if you have a key.</p></div>
+        <div class="card"><div class="ico">🛡️</div><h3>You approve the risky stuff</h3><p>SanRemes asks before anything important — running a command, changing a file, or spending your time. Once, per session, or always: your call.</p></div>
+        <div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>It runs on your own Windows laptop. Your files and your work stay yours — nothing is uploaded to run the app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>From download to done in three steps</h2>
+        <p>No setup maze. No API keys to hunt for. No credit card, ever.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Download &amp; install</h3><p>Get the Windows installer below. One click, a minute, and SanRemes is on your laptop.</p></div>
+        <div class="step"><div class="num">2</div><h3>Pick a bot or just ask</h3><p>Choose a specialist — Job Bot, Writer, Researcher — or type what you need in plain words.</p></div>
+        <div class="step"><div class="num">3</div><h3>Approve and watch it work</h3><p>It shows you what it is doing, asks when something matters, and hands you the finished result.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech -->
+  <section id="tech">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built on open technology</h2>
+        <p>Modern, open-source foundations — free to use, free to inspect, free to improve.</p>
+      </div>
+      <div class="tech">
+        <span class="chip">Electron <small>· desktop app</small></span>
+        <span class="chip">TypeScript <small>· app code</small></span>
+        <span class="chip">React <small>· interface</small></span>
+        <span class="chip">Node.js <small>· runtime</small></span>
+        <span class="chip">Copilot Free <small>· default AI brain</small></span>
+        <span class="chip">Groq · Gemini · Claude · OpenAI <small>· optional brains</small></span>
+        <span class="chip">Apache-2.0 <small>· open-source licence</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section id="download" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Download SanRemes</h2>
+        <p>Free forever. Pick your system — the installer does the rest.</p>
+      </div>
+      <div class="os-grid">
+        <div class="os-card recommended" id="card-windows">
+          <span class="tag">Recommended for you</span>
+          <div class="os-ico">🪟</div>
+          <h3>Windows</h3>
+          <p>Windows 10 / 11, 64-bit<br>Version 0.1.37</p>
+          <a class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/download/v0.1.37/SanRemes-0.1.37-setup.exe">⬇ Download .exe</a>
+        </div>
+        <div class="os-card disabled" id="card-linux">
+          <div class="os-ico">🐧</div>
+          <h3>Linux</h3>
+          <p>Installer coming soon.<br>Windows build is ready today.</p>
+          <a class="btn btn-ghost" href="#download" onclick="return false;">Coming soon</a>
+        </div>
+        <div class="os-card disabled" id="card-mac">
+          <div class="os-ico">🍎</div>
+          <h3>macOS</h3>
+          <p>Installer coming soon.<br>Windows build is ready today.</p>
+          <a class="btn btn-ghost" href="#download" onclick="return false;">Coming soon</a>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:22px;font-size:13.5px;color:var(--muted2)">By downloading you agree the app is free, open-source software provided as-is. Linux and macOS installers are being built and will appear here when verified.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions, answered</h2></div>
+      <div class="faq">
+        <details><summary>Is SanRemes really free?</summary><p>Yes. Free to download, free to use, no subscription and no paid plan. The Job Bot and all core features are free.</p></details>
+        <details><summary>Do I need a paid AI key?</summary><p>No. SanRemes runs on Copilot Free by default — no card, no key. If you already have a Groq, Gemini, Claude or OpenAI key, you can use that instead.</p></details>
+        <details><summary>Is my data private?</summary><p>SanRemes runs on your own laptop. Your files stay on your machine, and the app asks for approval before anything important happens.</p></details>
+        <details><summary>Who is SanRemes made for?</summary><p>Students and job seekers first — especially in India. The Job Bot was built to take the repetitive work out of applying for jobs. But anyone who wants an AI assistant on Windows can use it.</p></details>
+        <details><summary>What do I need to run it?</summary><p>A Windows 10 or 11 PC (64-bit) and an internet connection for the AI brain. That is it.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:var(--text)">SanRemes</b> — the free AI agent app for students and job seekers.<br>Built by Santhoshkumar Karthikeyan.</div>
+    <div>Version 0.1.37 · Free &amp; open source (Apache-2.0)</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Detect OS and highlight the matching download card.
+  var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var ua = navigator.userAgent || "";
+  var os = "windows";
+  if (/mac/i.test(p) || /Macintosh/.test(ua)) os = "mac";
+  else if (/linux/i.test(p) || /Linux/.test(ua)) os = "linux";
+  var labels = { windows: "Download for Windows", mac: "Download for Mac", linux: "Download for Linux" };
+  var hero = document.getElementById("heroDownload");
+  var tag = document.querySelector("#card-windows .tag");
+  if (os === "mac" || os === "linux") {
+    // No verified installer yet for Mac/Linux: keep hero on the Windows build, say so plainly.
+    hero.textContent = "⬇ Download for Windows (Mac/Linux soon)";
+    if (tag) tag.textContent = "Available now";
+  } else {
+    hero.textContent = "⬇ " + labels.windows;
+  }
+})();
+</script>
+</body>
+</html>
