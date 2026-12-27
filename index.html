@@ -3,269 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SanRemes — Start a company run by a team of AI agents</title>
-<meta name="description" content="SanRemes is a local-first app for running a company with a team of AI agents: set the goal, approve the team and the tools it may use, stay in charge. Windows installer (unsigned); macOS and Linux run from source. Free until 1,000+ weekly actives, then ₹199/mo or ₹999 lifetime. No paid AI key needed to start.">
-<meta property="og:title" content="SanRemes — Your own team of AI assistants. Free.">
-<meta property="og:description" content="Start a company with a team of AI agents — you approve the team, the tools and the risky steps. 322 bot templates, connected apps free-first, Windows installer, macOS/Linux from source.">
+<title>SanRemes AI Solutions — WhatsApp + CRM systems so no lead goes unanswered</title>
+<meta name="description" content="SanRemes AI Solutions (Chennai, Tamil Nadu): WhatsApp automation, AI agents, CRM, websites, apps and data engineering for Indian SMBs. Lead-Reply System ₹24,999 + ₹3,999/mo. DM 'AUDIT' for a free 15-min check. Also makers of SanRemes, the free local-first AI company app.">
+<meta property="og:title" content="SanRemes AI Solutions — No lead goes unanswered">
+<meta property="og:description" content="WhatsApp + CRM + follow-up system for clinics, coaching, salons, real estate & D2C. ₹24,999 setup + ₹3,999/mo care. Free 15-min audit.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236c5ce7'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.jpg">
 <style>
-  :root{
-    --bg:#0d1117; --bg2:#111827; --card:#161b22; --card2:#1c2330;
-    --text:#f0f6fc; --muted:#9aa7b8; --muted2:#7d8aa0;
-    --accent:#6c5ce7; --accent2:#a55eea; --green:#3fb950; --border:#262d38;
-    --radius:14px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
-  .logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff}
-  .nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:700;font-size:15px;padding:11px 22px;cursor:pointer;border:0;transition:transform .12s ease, box-shadow .12s ease}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 20px rgba(108,92,231,.35)}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-  .btn-small{padding:8px 16px;font-size:14px}
-  /* Hero */
-  .hero{padding:88px 0 64px;text-align:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--muted);margin-bottom:24px}
-  .pill b{color:var(--green);font-weight:700}
-  .hero h1{font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:820px;margin:0 auto 20px}
-  .hero h1 span{background:linear-gradient(135deg,#a78bfa,#6c5ce7 55%,#00cec9);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{font-size:18.5px;color:var(--muted);max-width:660px;margin:0 auto 32px}
-  .dl-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .dl-note{margin-top:14px;font-size:13.5px;color:var(--muted2)}
-  .dl-note b{color:var(--muted)}
-  /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 8px}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;text-align:center}
-  .stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
-  .stat .l{font-size:13.5px;color:var(--muted);margin-top:2px}
-  /* Sections */
-  section{padding:64px 0}
-  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
-  .sec-head h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
-  .sec-head p{color:var(--muted);font-size:16.5px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
-  .card h3{font-size:17.5px;margin:14px 0 8px;letter-spacing:-.01em}
-  .card p{font-size:14.5px;color:var(--muted)}
-  .ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);border:1px solid var(--border)}
-  /* How it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
-  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
-  .step .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:14px}
-  .step h3{font-size:16.5px;margin-bottom:6px}
-  .step p{font-size:14.5px;color:var(--muted)}
-  /* Tech */
-  .tech{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600}
-  .chip small{color:var(--muted);font-weight:500}
-  /* Download */
-  .os-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .os-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;position:relative}
-  .os-card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), 0 10px 30px rgba(108,92,231,.18)}
-  .os-card .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
-  .os-card .os-ico{font-size:34px;margin-bottom:8px}
-  .os-card h3{font-size:18px;margin-bottom:4px}
-  .os-card p{font-size:14px;color:var(--muted);margin-bottom:18px;min-height:42px}
-  .os-card .btn{width:100%}
-  .os-card.disabled{opacity:.75}
-  /* FAQ */
-  .faq{max-width:720px;margin:0 auto}
-  .faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:12px}
-  .faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";float:right;color:var(--muted);font-size:19px;line-height:1}
-  .faq details[open ] summary::after{content:"–"}
-  .faq p{margin-top:10px;font-size:14.5px;color:var(--muted)}
-  /* Footer */
-  footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font-size:14px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  @media (max-width:820px){
-    .grid,.steps,.os-grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .nav-links{display:none}
-    .hero{padding:64px 0 48px}
-    section{padding:48px 0}
-  }
+:root{--bg:#0d1117;--card:#161b22;--text:#f0f6fc;--muted:#9aa7b8;--accent:#6c5ce7;--accent2:#a55eea;--green:#3fb950;--border:#262d38;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.nav-links{display:flex;gap:24px;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:760px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:700;font-size:15px;padding:12px 24px;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 20px rgba(108,92,231,.35)}
+.btn-green{background:#25d366;color:#06281a}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-small{padding:8px 16px;font-size:14px}
+section{padding:72px 0}
+.hero{padding:88px 0 64px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(108,92,231,.22),transparent)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--border);border-radius:999px;padding:5px 14px;margin-bottom:20px;background:var(--card)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:820px;margin:0 auto 18px}
+h1 .grad{background:linear-gradient(90deg,var(--accent2),#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:700px;margin:0 auto 30px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.price-line{margin-top:22px;color:var(--muted);font-size:15px}.price-line b{color:var(--text)}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin-bottom:12px}
+.lede{color:var(--muted);max-width:720px;margin-bottom:36px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.card:hover{border-color:var(--accent)}
+.card h3{font-size:19px;margin-bottom:8px}.card p{color:var(--muted);font-size:15px}
+.card .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--green)}
+.card .price{font-size:22px;font-weight:800;margin:14px 0 4px}.card .price span{font-size:14px;color:var(--muted);font-weight:500}
+.card ul{list-style:none;margin-top:12px}.card li{color:var(--muted);font-size:14.5px;padding:4px 0 4px 22px;position:relative}
+.card li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.hero-card{border:2px solid var(--accent);background:linear-gradient(180deg,rgba(108,92,231,.14),var(--card))}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.step .n{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+.step h3{margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--text)}.socials{display:flex;gap:18px;flex-wrap:wrap}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"SanRemes AI Solutions","description":"WhatsApp automation, AI agents, CRM, web and data engineering for Indian SMBs.","areaServed":"India","email":"kumarsanthosh2743@gmail.com","founder":{"@type":"Person","name":"Santhoshkumar Karthikeyan"}}</script>
 </head>
 <body>
+<header><div class="wrap nav">
+<a class="logo" href="./"><img src="logo.jpg" alt="SanRemes logo">SanRemes AI Solutions</a>
+<nav class="nav-links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#product">Product</a><a href="#process">Process</a><a href="investors.html">Investors</a></nav>
+<a class="btn btn-primary btn-small" href="mailto:kumarsanthosh2743@gmail.com?subject=AUDIT%20-%20Free%2015-min%20check">Free Audit</a>
+</div></header>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><span class="logo-mark">S</span>SanRemes</a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#tech">Technology</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary btn-small" href="#download">Download free</a>
-  </div>
-</header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Chennai · Tamil Nadu · Serving all India</div>
+<h1>No lead goes <span class="grad">unanswered.</span></h1>
+<p class="sub">We set up WhatsApp reply + CRM + automatic follow-up for clinics, coaching institutes, salons, real estate and D2C brands — so every enquiry gets answered in seconds, even at 11pm on Sunday.</p>
+<div class="cta-row">
+<a class="btn btn-green" href="mailto:kumarsanthosh2743@gmail.com?subject=AUDIT">DM 'AUDIT' — Free 15-min check</a>
+<a class="btn btn-ghost" href="#pricing">See fixed pricing</a>
+</div>
+<p class="price-line">Lead-Reply System: <b>₹24,999 setup + ₹3,999/mo care</b> · live in 7–10 days · 50% advance, 50% on go-live</p>
+</div></section>
 
-<main id="top">
-  <!-- Hero -->
-  <div class="wrap hero">
-    <div class="pill"><b>● v1.4.1 out now</b> · Free until 1,000+ weekly actives · Windows installer · macOS/Linux from source · Telegram / self-improvement / Growth experimental</div>
-    <h1>Start a company. <span>Your team is AI agents.</span></h1>
-    <p>SanRemes is a local-first app for running a company with a team of AI agents: you set the goal, pick a starter pack, approve the team and the tools it may use, and stay in charge of what it can reach. Free until we reach 1,000+ weekly actives — then ₹199/mo or ₹999 lifetime. No paid AI key needed to start.</p>
-    <div class="dl-row">
-      <a id="heroDownload" class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/download/v1.4.1/SanRemes-1.4.1-setup.exe">⬇ Download for Windows</a>
-      <a class="btn btn-ghost" href="#how">See how it works</a>
-    </div>
-    <p class="dl-note"><b>Free until 1,000+ weekly actives.</b> Windows 10 / 11, 64-bit · Version 1.4.1 · The installer is unsigned, so Windows SmartScreen will ask you to confirm it (More info → Run anyway) — only for the file downloaded from the official GitHub release.</p>
+<section id="services"><div class="wrap">
+<h2>What we build</h2>
+<p class="lede">One founder, a team of approval-gated AI employees, fixed prices. You always own your accounts, data and numbers — we never lock you in.</p>
+<div class="grid">
+<div class="card hero-card"><div class="tag">Hero offer</div><h3>Lead-Reply System</h3><p>WhatsApp Business API bot + CRM + follow-up reminders + human handoff. FAQ, price and menu answers in Tamil &amp; English.</p><ul><li>Replies in seconds, 24×7</li><li>Every lead saved to CRM</li><li>Staff training included</li></ul></div>
+<div class="card"><div class="tag">Automation</div><h3>AI Agents for your business</h3><p>Custom agents for support, bookings, lead qualification and internal ops — approval-gated, so nothing sends without your OK.</p><ul><li>Trained on your FAQs &amp; price list</li><li>Human handoff anytime</li><li>Weekly transcript review</li></ul></div>
+<div class="card"><div class="tag">CRM</div><h3>CRM + Automation Sprint</h3><p>Zoho/HubSpot setup, lead sources connected (forms, WhatsApp, IndiaMART, JustDial, Meta), pipeline + 3 automations + dashboard.</p><ul><li>No more Excel lead chaos</li><li>Follow-up reminders automatic</li></ul></div>
+<div class="card"><div class="tag">Web</div><h3>Business Website</h3><p>Fast 5–8 page website that gets enquiries: WhatsApp click-to-chat, Google Business Profile, basic SEO, form → CRM.</p><ul><li>Next.js / Strapi / WordPress</li><li>Live in 7–14 days</li></ul></div>
+<div class="card"><div class="tag">Apps</div><h3>App Development</h3><p>Flutter apps for bookings, catalogues and internal tools. Simple apps from ₹49,999, fixed scope, 50% advance.</p><ul><li>Android first, iOS ready</li><li>Payments &amp; login included</li></ul></div>
+<div class="card"><div class="tag">Data</div><h3>Data Engineering</h3><p>SQL, Python, PySpark, Databricks, Airflow, AWS pipelines and dashboards for startups — documented, handed over, yours.</p><ul><li>One pipeline, fixed price</li><li>India ₹40k–₹80k · foreign $20–30/hr</li></ul></div>
+</div></div></section>
 
-    <div class="stats">
-      <div class="stat"><div class="n">322</div><div class="l">AI bot templates</div></div>
-      <div class="stat"><div class="n">5</div><div class="l">Company starter packs</div></div>
-      <div class="stat"><div class="n">₹0</div><div class="l">Free until 1,000+ weekly actives</div></div>
-      <div class="stat"><div class="n">Local</div><div class="l">First — runs on your machine</div></div>
-    </div>
-  </div>
+<section id="pricing" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="wrap">
+<h2>Fixed pricing. No surprises.</h2>
+<p class="lede">First-5-client founding prices. Platform fees (WhatsApp provider, Meta messages, domain, hosting) are paid by you directly in your own name — full transparency.</p>
+<div class="grid">
+<div class="card hero-card"><div class="tag">Most popular</div><h3>Lead-Reply System</h3><div class="price">₹24,999 <span>+ ₹3,999/mo care</span></div><p>WhatsApp bot + CRM + follow-up, live in 7–10 days.</p><ul><li>14-day pilot available: ₹9,999, credited to setup</li><li>Care = monitoring + 2 hrs changes/mo</li></ul></div>
+<div class="card"><h3>Website</h3><div class="price">₹19,999–₹29,999</div><p>5–8 pages, WhatsApp chat, Google profile, SEO basics.</p></div>
+<div class="card"><h3>CRM Sprint</h3><div class="price">₹19,999–₹29,999</div><p>CRM setup + 3 automations. Care plan optional ₹2,999/mo.</p></div>
+<div class="card"><h3>Data Pipeline</h3><div class="price">₹40,000–₹80,000</div><p>One documented pipeline or dashboard, 2–4 weeks.</p></div>
+</div>
+<p class="note">50% advance, 50% on go-live. Extra integrations are change requests at ₹999/hr — quoted before we start, never after.</p>
+</div></section>
 
-  <!-- Features -->
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>One app, a whole company</h2>
-        <p>Start a company first: goal → pack → proposal → connect the required tools → meet the team → first milestone. Nothing starts before you accept the proposal.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="ico">🏢</div><h3>Start a company</h3><p>The primary path: pick a pack (software, data, marketing, student, small business), review the proposed team and tools, connect what is required, skip the rest, and meet the team in its company room.</p></div>
-        <div class="card"><div class="ico">🤖</div><h3>322 bot templates</h3><p>Writing, research, coding, marketing, data, design and more. These are templates — starting points you add, configure and connect yourself, not live bots already running for you. Nothing runs, and nothing touches your accounts, until you add a bot and grant it tools.</p></div>
-        <div class="card"><div class="ico">💼</div><h3>Job Bot — applies for jobs</h3><p>Your job-hunting assistant. It finds matching roles and applies for you, and hands tricky steps like CAPTCHAs back to you instead of guessing.</p></div>
-        <div class="card"><div class="ico">🔌</div><h3>Connected apps, honestly</h3><p>Free first: official MCP servers and direct OAuth where a provider offers them (GitHub and Notion connect cleanly; Slack and Google Workspace need extra setup; Figma does not connect today). Composio is optional with your own project key — there is no hundreds-of-apps catalog, and per-tool status is Working, Limited, Experimental or Broken, not live-tested. <a href="https://github.com/SanthoshKumar020/SanRemes/blob/main/docs/connector-matrix.md" style="text-decoration:underline">See the connector matrix</a>.</p></div>
-        <div class="card"><div class="ico">🧠</div><h3>Your choice of AI brain</h3><p>Runs on Copilot Free by default — no card, no paid key. Also works with Groq, Gemini, Claude and OpenAI if you have a key.</p></div>
-        <div class="card"><div class="ico">🛡️</div><h3>You approve the risky stuff</h3><p>SanRemes asks before anything important — running a command, changing a file, or spending your time. Once, per session, or always: your call.</p></div>
-        <div class="card"><div class="ico">🔒</div><h3>Local first</h3><p>The harness, transcripts and keys live on your own machine. Your chosen AI model provider sees the prompts it answers, like any AI app — but your files stay yours, and bots only reach the tools you grant them.</p></div>
-        <div class="card"><div class="ico">✈️</div><h3>Telegram bridge <small>(experimental)</small></h3><p>Link by scanning a QR (Settings → Connected apps → Telegram) and use help, status, companies, needs, ask, pause, resume and unlink from Telegram. Experimental: the hosted relay is not deployed by default and this has not been live-tested end to end against a real bot/relay yet, so scan-only linking will not work until the relay is deployed and its URL configured. No bot token lives in the app.</p></div>
-        <div class="card"><div class="ico">🌱</div><h3>Bounded self-improvement <small>(experimental)</small></h3><p>Local playbook learning with human approval, an eval gate and rollback for config bundles, and opt-in telemetry that is off by default (metrics only, no content). This is not autonomous self-modification and not AGI. A deployable RSI service is included but not deployed by default; not live-tested with real users yet.</p></div>
-        <div class="card"><div class="ico">📣</div><h3>Growth engine <small>(experimental)</small></h3><p>A separate cron-driven service drafts daily reel/content, claim-checks it and queues it for human approval in the Company Overview Growth panel, with Buffer-ready export, metrics and a draft-only fundraising lead CRM. It never posts, sends or pays by itself. Not deployed by default and not live-tested with real users yet.</p></div>
-      </div>
-    </div>
-  </section>
+<section id="process"><div class="wrap">
+<h2>How it works</h2><p class="lede">From audit to go-live in about two weeks.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Free audit (15 min)</h3><p>How many enquiries a day? Who replies after 8pm? Where do leads go? We count what missed leads cost you.</p></div>
+<div class="step"><div class="n">2</div><h3>Fixed proposal, same day</h3><p>Problem in your words, fixed scope, one price, timeline, exclusions in writing.</p></div>
+<div class="step"><div class="n">3</div><h3>Build + daily updates</h3><p>Demo on day 3–4. You approve every message template before it can send.</p></div>
+<div class="step"><div class="n">4</div><h3>Go-live + training</h3><p>Staff trained in 1 hour, 7-day hypercare, day-30 report: enquiries handled, leads captured.</p></div>
+</div></div></section>
 
-  <!-- How it works -->
-  <section id="how" style="background:var(--bg2)">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>From download to done in three steps</h2>
-        <p>No paid AI key needed to start — GitHub Copilot's free plan or a free Groq key works. Expect some rough edges: first-run setup is still being hardened.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Download &amp; install</h3><p>Get the Windows installer below (unsigned — SmartScreen: More info → Run anyway). On macOS or Linux, run it from source instead; no installer is published for them yet.</p></div>
-        <div class="step"><div class="num">2</div><h3>Start a company</h3><p>State the goal, pick a pack, and review the proposed team, tools and first milestone before anything starts.</p></div>
-        <div class="step"><div class="num">3</div><h3>Approve and watch it work</h3><p>It shows you what it is doing, asks when something matters, and hands you the finished result.</p></div>
-      </div>
-    </div>
-  </section>
+<section id="product" style="background:var(--card);border-top:1px solid var(--border)"><div class="wrap split">
+<div>
+<div class="eyebrow">Our product</div>
+<h2>SanRemes — run your company with AI employees</h2>
+<p class="lede" style="margin-bottom:16px">The same system we run SanRemes AI Solutions on. A free, local-first desktop app: set a goal, approve your AI team and tools, and stay in charge — every send, payment and delete needs your approval.</p>
+<ul style="list-style:none">
+<li style="padding:4px 0;color:var(--muted)">✓ <b style="color:var(--text)">Free local LLM built in</b> (v1.5.0) — no API key needed to start, works offline after first setup</li>
+<li style="padding:4px 0;color:var(--muted)">✓ 322 bot role templates · approval queue · scheduled cron bots</li>
+<li style="padding:4px 0;color:var(--muted)">✓ Windows installer · macOS/Linux from source</li>
+</ul>
+<p class="note">Honest limits: the free local model is a small specialist for SanRemes tasks, not a ChatGPT replacement. Connect Groq, Gemini, Claude or ChatGPT for heavy work — your keys, your choice. Windows installer is unsigned for now (SmartScreen: More info → Run anyway, only from our official release).</p>
+<div class="cta-row" style="justify-content:flex-start;margin-top:22px">
+<a class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/tag/v1.5.0">Download SanRemes v1.5.0 — Free</a>
+<a class="btn btn-ghost" href="https://github.com/SanthoshKumar020/SanRemes">GitHub</a>
+</div></div>
+<div class="card"><h3>Why we built it</h3><p>Small businesses can't hire a full team. SanRemes gives one person an AI team that drafts, monitors and queues work — while the human approves anything external, financial or irreversible. Services fund the product; the product makes our services faster. That's the whole company in one loop.</p><p style="margin-top:14px"><a href="investors.html" style="color:var(--accent2);font-weight:700">Investor one-pager →</a></p></div>
+</div></section>
 
-  <!-- Tech -->
-  <section id="tech">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Built on open technology</h2>
-        <p>Modern, open-source foundations — free to use, free to inspect, free to improve.</p>
-      </div>
-      <div class="tech">
-        <span class="chip">Electron <small>· desktop app</small></span>
-        <span class="chip">TypeScript <small>· app code</small></span>
-        <span class="chip">React <small>· interface</small></span>
-        <span class="chip">Node.js <small>· runtime</small></span>
-        <span class="chip">Copilot Free <small>· default AI brain</small></span>
-        <span class="chip">Groq · Gemini · Claude · OpenAI <small>· optional brains</small></span>
-        <span class="chip">Apache-2.0 <small>· open-source licence</small></span>
-      </div>
-    </div>
-  </section>
+<section><div class="wrap split">
+<div><h2>Meet the founder</h2>
+<p class="lede" style="margin-bottom:0"><b style="color:var(--text)">Santhoshkumar Karthikeyan</b> — B.Tech ECE 2024, data engineer + web developer from Tamil Nadu. Built production data pipelines (SQL, PySpark, Databricks, Airflow, AWS) and business websites, then built SanRemes so one person can run a company with AI employees. SanRemes AI Solutions is that company, run in public.</p></div>
+<div class="card"><h3>Start with a free audit</h3><p>Tell us how enquiries reach you today. In 15 minutes we'll show exactly where leads leak and what fixing it costs — fixed price, no obligation.</p>
+<div class="cta-row" style="justify-content:flex-start;margin-top:18px">
+<a class="btn btn-green" href="mailto:kumarsanthosh2743@gmail.com?subject=AUDIT">Email 'AUDIT'</a>
+<a class="btn btn-ghost" href="mailto:kumarsanthosh2743@gmail.com">kumarsanthosh2743@gmail.com</a>
+</div></div>
+</div></section>
 
-  <!-- Download -->
-  <section id="download" style="background:var(--bg2)">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Download SanRemes</h2>
-        <p>Free until 1,000+ weekly actives, then ₹199/mo or ₹999 lifetime. Windows has the only published installer today; macOS and Linux run from source.</p>
-      </div>
-      <div class="os-grid">
-        <div class="os-card recommended" id="card-windows">
-          <span class="tag">Recommended for you</span>
-          <div class="os-ico">🪟</div>
-          <h3>Windows</h3>
-          <p>Windows 10 / 11, 64-bit<br>Version 1.4.1 · unsigned installer</p>
-          <a class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/download/v1.4.1/SanRemes-1.4.1-setup.exe">⬇ Download .exe</a>
-        </div>
-        <div class="os-card" id="card-linux">
-          <div class="os-ico">🐧</div>
-          <h3>Linux</h3>
-          <p>No installer published yet —<br>run from source (Ubuntu 24.04 x64).</p>
-          <a class="btn btn-ghost" href="https://github.com/SanthoshKumar020/SanRemes#quick-start">Run from source</a>
-        </div>
-        <div class="os-card" id="card-mac">
-          <div class="os-ico">🍎</div>
-          <h3>macOS</h3>
-          <p>No DMG published yet —<br>run from source.</p>
-          <a class="btn btn-ghost" href="https://github.com/SanthoshKumar020/SanRemes#quick-start">Run from source</a>
-        </div>
-      </div>
-      <p style="text-align:center;margin-top:22px;font-size:13.5px;color:var(--muted2)">By downloading you agree the app is free, open-source software provided as-is. The Windows installer is not code-signed yet: if SmartScreen shows “Windows protected your PC”, choose More info → Run anyway — but only if the file came from the official SanRemes GitHub releases page. Do not download a macOS or Linux installer from anywhere else; none is published yet. Known limits are listed honestly in <a href="https://github.com/SanthoshKumar020/SanRemes/blob/main/docs/known-limitations.md" style="text-decoration:underline">known-limitations.md</a>.</p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head"><h2>Questions, answered</h2></div>
-      <div class="faq">
-        <details><summary>Is SanRemes really free?</summary><p>Yes. Free to download and free to use until we reach 1,000+ weekly active users — then it's ₹199/month or ₹999 lifetime. The Job Bot and all core features stay free.</p></details>
-        <details><summary>Do I need a paid AI key?</summary><p>No. SanRemes runs on Copilot Free by default — no card, no key. If you already have a Groq, Gemini, Claude or OpenAI key, you can use that instead.</p></details>
-        <details><summary>Is my data private?</summary><p>SanRemes is local-first: the harness, transcripts and keys live on your machine, and the app asks for approval before anything important happens. Your chosen AI model provider sees the prompts it answers, as with any AI app.</p></details>
-        <details><summary>Which apps can my bots connect to?</summary><p>It varies by tool — there is no single “all apps connected” state and no hundreds-of-apps catalog. GitHub and Notion connect cleanly through their official free MCP servers; Slack needs a registered Slack app plus workspace admin approval; Google Workspace needs your own Google Cloud project; Figma does not connect from SanRemes today. Composio is optional with your own project key, and some company-pack tools are experimental or gated today, so starting a team with limited tools is an expected route. Per-tool status (Working / Limited / Experimental / Broken, not live-tested): <a href="https://github.com/SanthoshKumar020/SanRemes/blob/main/docs/connector-matrix.md" style="text-decoration:underline">connector matrix</a>.</p></details>
-        <details><summary>Why does Windows warn me about the installer?</summary><p>The Windows installer is not code-signed yet, so SmartScreen shows “Windows protected your PC” / “Unknown publisher” the first time. That is expected for this build — choose More info → Run anyway, but only if you downloaded the file from the official SanRemes GitHub releases page. If it came from anywhere else, delete it and re-download.</p></details>
-        <details><summary>Is there a Mac or Linux download?</summary><p>Not yet — Windows x64 has the only published installer. macOS and Ubuntu 24.04 x64 run from source with the install script in the <a href="https://github.com/SanthoshKumar020/SanRemes#quick-start" style="text-decoration:underline">README Quick start</a>. Do not download a DMG, .deb or AppImage from anywhere else.</p></details>
-        <details><summary>What is experimental in 1.4.1?</summary><p>Three things, labelled experimental wherever they appear: the Telegram bridge (relay not deployed by default, not live-tested end to end yet), bounded self-improvement (local playbook learning with approval, eval gate and rollback — not autonomous self-modification), and the Growth engine (drafts and queues content for human approval; it never posts, sends or pays by itself, and is not deployed by default). None of the three has been live-tested with real users yet. The 322 bots are templates, and connector statuses in the matrix are rated from code paths, not live tests.</p></details>
-        <details><summary>Who is SanRemes made for?</summary><p>Anyone who wants to run a one-person company with a team of AI agents — software, data, marketing, student and small-business packs included. Students and job seekers in India are a core audience too, and the Job Bot takes the repetitive work out of applying for jobs.</p></details>
-        <details><summary>What do I need to run it?</summary><p>For the installer: a Windows 10 or 11 PC (64-bit) and an internet connection for the AI model. macOS and Linux run from source (Node 24+ and pnpm; the install script checks for them).</p></details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div><b style="color:var(--text)">SanRemes</b> — run a company with a team of AI agents, local-first and open source.<br>Built by Santhoshkumar Karthikeyan.</div>
-    <div>Version 1.4.1 · Free &amp; open source (Apache-2.0)</div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  // Detect OS and highlight the matching download card.
-  var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-  var ua = navigator.userAgent || "";
-  var os = "windows";
-  if (/mac/i.test(p) || /Macintosh/.test(ua)) os = "mac";
-  else if (/linux/i.test(p) || /Linux/.test(ua)) os = "linux";
-  var labels = { windows: "Download for Windows", mac: "Download for Mac", linux: "Download for Linux" };
-  var hero = document.getElementById("heroDownload");
-  var tag = document.querySelector("#card-windows .tag");
-  if (os === "mac" || os === "linux") {
-    // No published installer for Mac/Linux (run from source): keep hero on the Windows build, say so plainly.
-    hero.textContent = "⬇ Download for Windows (Mac/Linux: run from source)";
-    if (tag) tag.textContent = "Available now";
-  } else {
-    hero.textContent = "⬇ " + labels.windows;
-  }
-})();
-</script>
+<footer><div class="wrap foot">
+<div><b style="color:var(--text)">SanRemes AI Solutions</b><br>Chennai, Tamil Nadu, India<br><a href="mailto:kumarsanthosh2743@gmail.com">kumarsanthosh2743@gmail.com</a></div>
+<div class="socials">
+<a href="#" data-social="instagram">Instagram</a><a href="#" data-social="linkedin">LinkedIn</a><a href="#" data-social="youtube">YouTube</a><a href="#" data-social="reddit">Reddit</a><a href="https://github.com/SanthoshKumar020/SanRemes">GitHub</a><a href="investors.html">Investors</a>
+</div>
+<div>© 2026 SanRemes AI Solutions · Prices ex-GST · Platform fees paid direct by client</div>
+</div></footer>
 </body>
 </html>
