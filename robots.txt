@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santhoshkumar020.github.io/sanremes-website/sitemap.xml
