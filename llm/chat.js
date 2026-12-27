@@ -127,7 +127,9 @@ async function reply(user,onToken){
     logits=step(best,ids.length+n,cache);
     if(n%8===7)await new Promise(r=>setTimeout(r,0));
   }
-  return decode(out).replace(/<tool_call>|<tool_result>/g,'').trim();
+  // Never surface raw tool markup: the model sometimes emits literal
+  // </tool_call> byte tokens (special ids are already filtered in decode).
+  return decode(out).replace(/<\/?(tool_call|tool_result|system|user|assistant|bos|eos|pad)>/g,'').trim();
 }
 // ---- hybrid router: curated FAQ first, tiny LLM only as gated fallback ----
 // The 2.65M model garbles paraphrased questions, so anything we can answer
@@ -142,6 +144,7 @@ const FALLBACK='I am a small specialist model, so I could not answer that one re
 const INTENTS=[
  [/^ ?(hi|hello|hey|vanakkam|namaste)( there)? ?$/,()=>({text:'Hi! I am SanRemes Assistant. Ask me about our services, pricing, the 175-service catalog, the SanRemes app, or the free audit.'})],
  [/\b(your name|who are you|whats your name|what is your name)\b/,()=>({text:'I am SanRemes Assistant — the small in-browser model of SanRemes AI Solutions. I run fully on this page, no server. I am a small specialist, not ChatGPT, so for anything detailed a human reply is one AUDIT email away.',link:AUDIT_LINK})],
+ [/\b(list|show|tell|give|name|see|browse|view|display|enumerate)\b[^.]*\b(services?|offerings?|catalog|catalogue)\b|\b(services?|offerings?)\b[^.]*\b(list|all|available|provided?|offered?)\b|\ball (your |the )?services\b|\bservices list\b/,()=>({text:'Our services: WhatsApp and voice agents, AI agents, CRM, web development, app development, data engineering, and scheduled cron bots — 175 AI-automation services across 19 categories (marketing, sales, support, finance, HR, operations, e-commerce, real estate, healthcare admin, education, legal admin, data and more). Any repetitive job becomes an AI employee that drafts and queues work for your approval; nothing sends, posts or pays without your OK.',link:{href:SITE+'services.html',label:'Browse all 175 services'}})],
  [/\b175\b/,()=>({text:'We list 175 AI-automation services across 19 categories — marketing, sales, support, finance, HR, operations, e-commerce, real estate, healthcare admin, education, legal admin, data and more. Each is custom-built per client, approval-gated: nothing sends, posts or pays without your OK.',link:{href:SITE+'services.html',label:'Browse all 175 services'}})],
  [/\b(audit|free check|free consultation|get started|start with|book a call|demo)\b/,()=>({text:'Start with a free 15-minute audit: tell us how enquiries reach you today and we show where leads leak and what fixing it costs — fixed price, no obligation. Email AUDIT to '+MAIL+'.',link:AUDIT_LINK})],
  [/\b(contact|email|reach you|phone|whatsapp number|talk to (a )?human|human)\b/,()=>({text:'Email us at '+MAIL+' — send AUDIT for the free 15-minute check. We are based in India and serve businesses worldwide (India, US, UK, UAE and beyond).',link:AUDIT_LINK})],
@@ -174,6 +177,11 @@ function qualityGate(text){
   const t=(text||'').trim();
   if(t.length<12||t.length>700)return false;
   if(/[<>{}\\]|\uFFFD/.test(t))return false;
+  // Raw tool/JSON/code must never reach a visitor (screenshot leak:
+  // {"tool":"list_connector_status","args":{}}</tool_call>).
+  if(/tool_call|tool_result|"tool"\s*:|"args"\s*:|list_connector|```|function\s*\(|=>|;\s*$|\b(args|kwargs|json|api_key)\b/i.test(t))return false;
+  if(/^\s*[\[{]/.test(t))return false;
+  if(/"[^"]+"\s*:/.test(t))return false; // JSON key:value shape
   if(/[.!?]["'][a-z]/.test(t))return false; // fragment like: approval."gress.
   const words=t.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
   if(words.length<3||words.length>80)return false;
@@ -208,7 +216,8 @@ async function answer(q){
       const keys=q.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/)
         .filter(w=>w.length>3&&!COMMON.has(w));
       const relevant=!keys.length||keys.some(k=>r.toLowerCase().includes(k.replace(/s$/,'')));
-      if(qualityGate(r)&&relevant)return{text:r,source:'llm'};
+      const clean=r.replace(/<\/?[a-z_]+>/gi,'').trim();
+      if(clean===r&&qualityGate(clean)&&relevant)return{text:clean,source:'llm'};
     }catch(e){/* fall through to fallback */}
   }
   return{text:FALLBACK,link:AUDIT_LINK,source:'fallback'};
