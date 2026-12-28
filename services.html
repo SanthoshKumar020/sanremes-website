@@ -40,5 +40,5 @@ const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card'
 function run(){const s=q.value.toLowerCase().trim();let n=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!s||c.dataset.search.includes(s));c.style.display=ok?'':'none';if(ok)n++});count.textContent='Showing '+n+' of 175 services'}
 q.addEventListener('input',run);
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.f;run()});
-</script><script src="llm/chat.js?v=toolleak1" defer></script>
+</script><script src="llm/chat.js?v=svc28dec" defer></script>
 </body></html>
