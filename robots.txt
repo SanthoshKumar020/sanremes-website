@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://santhoshkumar020.github.io/sanremes-website/sitemap.xml
+
+# AI crawlers: see https://santhoshkumar020.github.io/sanremes-website/llms.txt

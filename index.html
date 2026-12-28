@@ -67,13 +67,26 @@ footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .foot a:hover{color:var(--text)}.socials{display:flex;gap:18px;flex-wrap:wrap}
 .trust-line{margin-top:14px;color:var(--muted);font-size:14px}.trust-line b{color:var(--text)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.vid{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.vid video{width:min(300px,100%);aspect-ratio:9/16;border-radius:12px;background:#000}
+.vid h3{margin:12px 0 4px;font-size:16px}.vid p{color:var(--muted);font-size:14px}
+.yt{aspect-ratio:9/16;width:min(300px,100%);margin:0 auto;border-radius:12px;background:#000 url('assets/demo-ugc.jpg') center/cover;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;color:#fff;font-weight:800;font-size:16px;text-shadow:0 2px 8px #000}
+.demo-box{background:#0b141a;border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:82%;padding:9px 13px;border-radius:12px;font-size:14.5px;line-height:1.45}
+.bubble.patient,.bubble.buyer{background:#1f2c34;align-self:flex-start}
+.bubble.bot{background:#005c4b;align-self:flex-end}
+.bubble.sys{background:transparent;color:var(--green);align-self:center;font-size:13px;font-weight:700;text-align:center}
+.field{margin-bottom:14px}.field label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px}
+.calc-out{font-size:30px;font-weight:800;color:var(--green)}
 details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:12px}summary{cursor:pointer;font-weight:700;font-size:16.5px}details p{color:var(--muted);margin-top:10px;font-size:15px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://santhoshkumar020.github.io/sanremes-website/#business","name":"SanRemes AI Solutions","url":"https://santhoshkumar020.github.io/sanremes-website/","logo":"https://santhoshkumar020.github.io/sanremes-website/logo.jpg","image":"https://santhoshkumar020.github.io/sanremes-website/logo.jpg","description":"WhatsApp lead-to-appointment automation for clinics and real-estate teams, plus AI automation for any department, worldwide.","areaServed":"Worldwide","email":"kumarsanthosh2743@gmail.com","priceRange":"₹₹","founder":{"@type":"Person","name":"Santhoshkumar Karthikeyan","jobTitle":"Founder, SanRemes AI Solutions","url":"https://santhoshkumar020.github.io/sanremes-website/founder.html","image":"https://santhoshkumar020.github.io/sanremes-website/founder.jpg","sameAs":["https://github.com/SanthoshKumar020"]},"sameAs":["https://www.instagram.com/sanremes.app/","https://www.linkedin.com/company/sanremesai/","https://www.youtube.com/@sanremesai","https://github.com/SanthoshKumar020/SanRemes"],"makesOffer":[{"@type":"Offer","name":"Lead-Reply System — WhatsApp lead-to-appointment for clinics and real estate","price":"24999","priceCurrency":"INR","description":"WhatsApp Business API bot + CRM + follow-up reminders + human handoff. Setup ₹24,999 plus ₹3,999/mo care. Live in 7–10 days."},{"@type":"Offer","name":"Custom AI Employee Pilot","price":"14999","priceCurrency":"INR","description":"14-day pilot automating one repetitive job, credited toward setup."}]},{"@type":"WebSite","@id":"https://santhoshkumar020.github.io/sanremes-website/#website","url":"https://santhoshkumar020.github.io/sanremes-website/","name":"SanRemes AI Solutions","publisher":{"@id":"https://santhoshkumar020.github.io/sanremes-website/#business"}},{"@type":"FAQPage","@id":"https://santhoshkumar020.github.io/sanremes-website/#faq","mainEntity":[{"@type":"Question","name":"How fast can the Lead-Reply System go live?","acceptedAnswer":{"@type":"Answer","text":"Typically 7–10 days after the free audit and fixed proposal. You approve every message template before it can send, and staff training plus 7-day hypercare are included."}},{"@type":"Question","name":"Do we need a new WhatsApp number?","acceptedAnswer":{"@type":"Answer","text":"No. We set up the official WhatsApp Business API on your business number where eligible, or help you add a dedicated number. Your number, accounts and lead data stay in your name — no lock-in."}},{"@type":"Question","name":"What happens when the bot does not know the answer?","acceptedAnswer":{"@type":"Answer","text":"It hands off to your team instead of guessing. Every enquiry is still saved to the CRM with the conversation, so no lead is lost while a human takes over."}},{"@type":"Question","name":"Is this medical advice for clinics?","acceptedAnswer":{"@type":"Answer","text":"No. For clinics we automate admin only — enquiries, appointment booking, reminders and follow-ups. Diagnosis, treatment and medical decisions always stay with your clinicians."}},{"@type":"Question","name":"Which languages does it reply in?","acceptedAnswer":{"@type":"Answer","text":"Tamil and English as standard, using your approved FAQs, price list and appointment rules. Other languages can be scoped in the proposal."}},{"@type":"Question","name":"What does it cost in total?","acceptedAnswer":{"@type":"Answer","text":"Lead-Reply is ₹24,999 setup + ₹3,999/mo care for founding clients, 50% advance and 50% on go-live. Platform fees (WhatsApp provider and Meta messages) are paid by you directly in your own name, so you see the real cost. USD pricing is available on request."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://santhoshkumar020.github.io/sanremes-website/#business","name":"SanRemes AI Solutions","url":"https://santhoshkumar020.github.io/sanremes-website/","logo":"https://santhoshkumar020.github.io/sanremes-website/logo.jpg","image":"https://santhoshkumar020.github.io/sanremes-website/logo.jpg","description":"WhatsApp lead-to-appointment automation for clinics and real-estate teams, plus AI automation for any department, worldwide.","areaServed":"Worldwide","email":"kumarsanthosh2743@gmail.com","priceRange":"₹₹","founder":{"@type":"Person","name":"Santhoshkumar Karthikeyan","jobTitle":"Founder, SanRemes AI Solutions","url":"https://santhoshkumar020.github.io/sanremes-website/founder.html","image":"https://santhoshkumar020.github.io/sanremes-website/founder.jpg","sameAs":["https://github.com/SanthoshKumar020"]},"sameAs":["https://www.instagram.com/sanremes.app/","https://www.linkedin.com/company/sanremesai/","https://www.youtube.com/@sanremesai","https://github.com/SanthoshKumar020/SanRemes"],"makesOffer":[{"@type":"Offer","name":"Lead-Reply System — WhatsApp lead-to-appointment for clinics and real estate","price":"24999","priceCurrency":"INR","description":"WhatsApp Business API bot + CRM + follow-up reminders + human handoff. Setup ₹24,999 plus ₹3,999/mo care. Live in 7–10 days."},{"@type":"Offer","name":"Custom AI Employee Pilot","price":"14999","priceCurrency":"INR","description":"14-day pilot automating one repetitive job, credited toward setup."}]},{"@type":"WebSite","@id":"https://santhoshkumar020.github.io/sanremes-website/#website","url":"https://santhoshkumar020.github.io/sanremes-website/","name":"SanRemes AI Solutions","publisher":{"@id":"https://santhoshkumar020.github.io/sanremes-website/#business"}},{"@type":"FAQPage","@id":"https://santhoshkumar020.github.io/sanremes-website/#faq","mainEntity":[{"@type":"Question","name":"How fast can the Lead-Reply System go live?","acceptedAnswer":{"@type":"Answer","text":"Typically 7–10 days after the free audit and fixed proposal. You approve every message template before it can send, and staff training plus 7-day hypercare are included."}},{"@type":"Question","name":"Do we need a new WhatsApp number?","acceptedAnswer":{"@type":"Answer","text":"No. We set up the official WhatsApp Business API on your business number where eligible, or help you add a dedicated number. Your number, accounts and lead data stay in your name — no lock-in."}},{"@type":"Question","name":"What happens when the bot does not know the answer?","acceptedAnswer":{"@type":"Answer","text":"It hands off to your team instead of guessing. Every enquiry is still saved to the CRM with the conversation, so no lead is lost while a human takes over."}},{"@type":"Question","name":"Is this medical advice for clinics?","acceptedAnswer":{"@type":"Answer","text":"No. For clinics we automate admin only — enquiries, appointment booking, reminders and follow-ups. Diagnosis, treatment and medical decisions always stay with your clinicians."}},{"@type":"Question","name":"Which languages does it reply in?","acceptedAnswer":{"@type":"Answer","text":"Tamil and English as standard, using your approved FAQs, price list and appointment rules. Other languages can be scoped in the proposal."}},{"@type":"Question","name":"What does it cost in total?","acceptedAnswer":{"@type":"Answer","text":"Lead-Reply is ₹24,999 setup + ₹3,999/mo care for founding clients, 50% advance and 50% on go-live. Platform fees (WhatsApp provider and Meta messages) are paid by you directly in your own name, so you see the real cost. USD pricing is available on request."}},{"@type":"SoftwareApplication","name":"SanRemes","applicationCategory":"BusinessApplication","operatingSystem":"Windows","url":"https://github.com/SanthoshKumar020/SanRemes","offers":{"@type":"Offer","price":"399","priceCurrency":"INR","description":"Pro per month in India; £19 UK, €19 Europe, $19 rest. 14-day trial, checkout opening soon."}},{"@type":"VideoObject","name":"AI employees for small business — WhatsApp automation + CRM automation","description":"SanRemes AI presenter explains approval-gated AI employees for repetitive work. AI presenter disclosed.","thumbnailUrl":"https://santhoshkumar020.github.io/sanremes-website/assets/demo-ugc.jpg","uploadDate":"2026-12-28","contentUrl":"https://santhoshkumar020.github.io/sanremes-website/assets/demo-ugc.mp4","embedUrl":"https://www.youtube.com/embed/Q5QfNotqgDw"}]}]}</script>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="./"><img src="logo.jpg" alt="SanRemes logo">SanRemes AI Solutions</a>
+<a class="logo" href="./"><img src="logo.jpg" alt="SanRemes logo" width="34" height="34">SanRemes AI Solutions</a>
 <nav class="nav-links"><a href="services.html">175 Services</a><a href="#pricing">Pricing</a><a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="founder.html">Founder</a><a href="investors.html">Investors</a></nav>
 <a class="btn btn-primary btn-small" href="mailto:kumarsanthosh2743@gmail.com?subject=AUDIT%20-%20Free%2015-min%20check">Free Audit</a>
 </div></header>
@@ -90,6 +103,35 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 <p class="trust-line"><b>You own</b> your number, accounts &amp; lead data · <b>Official WhatsApp API</b>, opt-in only · <b>You approve</b> every template before it sends</p>
 </div></section>
 
+
+<section id="watch" style="padding-top:24px"><div class="wrap">
+<h2>Watch it work</h2>
+<p class="lede">Real SanRemes marketing videos, made with our own AI presenter (disclosed on screen — she explains, she is not a customer). No fake testimonials, ever.</p>
+<div class="videos">
+<div class="vid"><video controls preload="none" playsinline poster="assets/demo-ugc.jpg" width="300" height="533"><source src="assets/demo-ugc.mp4" type="video/mp4"></video><h3>AI employees for repetitive work</h3><p>"By the way… I don't exist. SanRemes created me." Comment AUDIT.</p></div>
+<div class="vid"><video controls preload="none" playsinline poster="assets/demo-animated.jpg" width="300" height="533"><source src="assets/demo-animated.mp4" type="video/mp4"></video><h3>Animated explainer</h3><p>Stop paying for repetitive work — AI employees draft it, you approve.</p></div>
+<div class="vid"><button class="yt" data-yt="Q5QfNotqgDw" data-title="Stop Doing Busywork — Hire AI Employees">▶ Watch on YouTube</button><h3>Stop doing busywork</h3><p>Our launch Short on @sanremesai. Loads from YouTube only when clicked.</p></div>
+</div></div></section>
+
+<section id="demo"><div class="wrap split">
+<div><h2>See the flow: enquiry → booked</h2>
+<p class="lede" style="margin-bottom:18px">A scripted illustration of the Lead-Reply flow (not a live bot, nothing you type leaves this page). Your real setup uses your approved FAQs, prices and slots.</p>
+<div class="cta-row" style="justify-content:flex-start"><button class="btn btn-primary btn-small" data-demo="clinic">▶ Clinic demo</button><button class="btn btn-ghost btn-small" data-demo="estate">▶ Real-estate demo</button></div>
+<p class="note">Every conversation lands in CRM. Anything the bot can't answer hands off to your team instead of guessing.</p></div>
+<div class="demo-box" id="demo-chat" aria-live="polite"></div>
+</div></section>
+
+<section id="calculator" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="wrap split">
+<div><h2>What do missed enquiries cost you?</h2>
+<p class="lede" style="margin-bottom:0">Put in your own numbers. Runs locally in your browser — we never see them.</p></div>
+<div class="card">
+<div class="field"><label>Enquiries per day</label><input id="c-enq" type="number" min="0" value="20"></div>
+<div class="field"><label>% missed or replied too late</label><input id="c-miss" type="number" min="0" max="100" value="30"></div>
+<div class="field"><label>% of those that would have booked</label><input id="c-conv" type="number" min="0" max="100" value="25"></div>
+<div class="field"><label>Value per booking (₹)</label><input id="c-val" type="number" min="0" value="1500"></div>
+<div class="calc-out" id="c-out">₹0 / month</div>
+<p class="note" id="c-note"></p>
+</div></div></section>
 <section id="niches" style="padding-top:24px"><div class="wrap">
 <h2>Lead → appointment, for two enquiry-heavy businesses</h2>
 <p class="lede">One flow, tuned to how your bookings actually happen. Enquiry → instant reply → qualify → book → remind → follow up if they go quiet.</p>
@@ -109,7 +151,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 <div class="card"><div class="tag">CRM</div><h3>CRM + Automation Sprint</h3><p>Zoho/HubSpot setup, lead sources connected (forms, WhatsApp, IndiaMART, JustDial, Meta), pipeline + 3 automations + dashboard.</p><ul><li>No more Excel lead chaos</li><li>Follow-up reminders automatic</li></ul></div>
 <div class="card"><div class="tag">Web Development</div><h3>Web Development</h3><p>Fast 5–8 page website that gets enquiries: WhatsApp click-to-chat, Google Business Profile, basic SEO, form → CRM.</p><ul><li>Next.js / Strapi / WordPress</li><li>Live in 7–14 days</li></ul></div>
 <div class="card"><div class="tag">App Development</div><h3>App Development</h3><p>Flutter apps for bookings, catalogues and internal tools. Simple apps from ₹49,999, fixed scope, 50% advance.</p><ul><li>Android first, iOS ready</li><li>Payments &amp; login included</li></ul></div>
-<div class="card"><div class="tag">Data</div><h3>Data Engineering</h3><p>SQL, Python, PySpark, Databricks, Airflow, AWS pipelines and dashboards for startups — documented, handed over, yours.</p><ul><li>One pipeline, fixed price</li><li>India ₹40k–₹80k · foreign $20–30/hr</li></ul></div>
+<div class="card"><div class="tag">Data</div><h3>Data Engineering</h3><p>SQL, Python, PySpark, Databricks, Airflow, AWS pipelines and dashboards for startups — documented, handed over, yours.</p><ul><li>One pipeline, fixed price</li><li>India ₹40k–₹80k · international pricing on request</li></ul></div>
 <div class="card hero-card"><div class="tag">Custom AI Employee</div><h3>Any repetitive job → AI employee</h3><p>Tell us the job your team repeats. We build a scheduled cron bot / AI agent for it — drafts, reports and queues, human approves before anything sends, posts or pays.</p><ul><li>Free automation audit: we map your top 3 repetitive jobs</li><li>Fixed-price pilot, live in 7–14 days</li><li>Approval gates + logs on every action</li></ul></div>
 <div class="card"><div class="tag">Marketing · Sales</div><h3>Marketing &amp; Sales AI</h3><p>Lead research, outreach drafts, follow-up sequences, content drafts, competitor &amp; pricing watch, CRM hygiene.</p><ul><li>Daily lead lists, scored</li><li>Nothing sends without your OK</li></ul></div>
 <div class="card"><div class="tag">Support · Voice</div><h3>Support &amp; Voice Agents</h3><p>WhatsApp, email and voice agents for FAQs, bookings, order status and missed-call rescue — human handoff anytime.</p><ul><li>24×7 first response</li><li>Transcripts + weekly review</li></ul></div>
@@ -133,7 +175,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 <div class="card"><h3>Chat + Email Support Automation</h3><div class="price">₹29,999 <span>+ ₹7,999/mo care</span></div><p>Approval-gated Tier-1 chat + email automation with human escalation. 14-day pilot ₹14,999 credited. Free demo on your top 20 FAQs. International pricing on request.</p></div>
 <div class="card"><h3>College Project Guidance</h3><div class="price">₹1,999 <span>mini · final-year ₹6,999–₹9,999</span></div><p>Build-with-you mentoring per project (group can share), mock viva included. Viva prep ₹999 · tutoring ₹499/hr. Staged payments, written quote first.</p></div>
 </div>
-<p class="note">International clients welcome — USD pricing on request (data engineering $20–30/hr for foreign clients). 50% advance, 50% on go-live. Extra integrations are change requests at ₹999/hr — quoted before we start, never after.</p>
+<p class="note">International clients welcome — USD/GBP/EUR pricing on request. 50% advance, 50% on go-live. Extra integrations are change requests at ₹999/hr — quoted before we start, never after.</p>
 </div></section>
 
 <section id="process"><div class="wrap">
@@ -151,7 +193,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 <h2>SanRemes — run your company with AI employees</h2>
 <p class="lede" style="margin-bottom:16px">The same system we run SanRemes AI Solutions on. A free, local-first desktop app: set a goal, approve your AI team and tools, and stay in charge — every send, payment and delete needs your approval.</p>
 <ul style="list-style:none">
-<li style="padding:4px 0;color:var(--muted)">✓ <b style="color:var(--text)">Free local LLM built in</b> (v1.6.0) — no API key needed to start, works offline after first setup</li>
+<li style="padding:4px 0;color:var(--muted)">✓ <b style="color:var(--text)">Free local LLM built in</b> — no API key needed to start, works offline after first setup</li>
 <li style="padding:4px 0;color:var(--muted)">✓ 322 bot role templates · approval queue · scheduled cron bots</li>
 <li style="padding:4px 0;color:var(--muted)">✓ Windows installer · macOS/Linux from source</li>
 </ul>
@@ -159,7 +201,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 <script>(function(){var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||""),loc=navigator.language||"";var v="₹399/mo · ₹2,999/yr";if(tz==="Europe/London"||/-GB$/i.test(loc))v="£19/mo · £149/yr";else if(/^Europe\//.test(tz))v="€19/mo · €149/yr";else if(tz!=="Asia/Kolkata"&&tz!=="Asia/Calcutta"&&!/-IN$/i.test(loc))v="$19/mo · $149/yr";document.getElementById("app-price-value").textContent=v;})();</script>
 <p class="note">Honest limits: the free local model is a small specialist for SanRemes tasks, not a ChatGPT replacement. Connect Groq, Gemini, Claude or ChatGPT for heavy work — your keys, your choice. Windows installer is unsigned for now (SmartScreen: More info → Run anyway, only from our official release).</p>
 <div class="cta-row" style="justify-content:flex-start;margin-top:22px">
-<a class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/tag/v1.6.0">Download SanRemes v1.6.0 — Free</a>
+<a class="btn btn-primary" href="https://github.com/SanthoshKumar020/SanRemes/releases/tag/v1.9.0">Download SanRemes v1.9.0 — Free</a>
 <a class="btn btn-ghost" href="https://github.com/SanthoshKumar020/SanRemes">GitHub</a>
 </div></div>
 <div class="card"><h3>Why we built it</h3><p>Small businesses can't hire a full team. SanRemes gives one person an AI team that drafts, monitors and queues work — while the human approves anything external, financial or irreversible. Services fund the product; the product makes our services faster. That's the whole company in one loop.</p><p style="margin-top:14px"><a href="investors.html" style="color:var(--accent2);font-weight:700">Investor one-pager →</a></p></div>
@@ -200,7 +242,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 
 <section id="founder"><div class="wrap split">
 <div><h2>Meet the founder</h2>
-<img src="founder.jpg" alt="Santhoshkumar Karthikeyan, founder of SanRemes AI Solutions" style="width:132px;height:165px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--border);margin-bottom:18px">
+<img loading="lazy" decoding="async" width="132" height="165" src="founder.jpg" alt="Santhoshkumar Karthikeyan, founder of SanRemes AI Solutions" style="width:132px;height:165px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--border);margin-bottom:18px">
 <p class="lede" style="margin-bottom:14px"><b style="color:var(--text)">Santhoshkumar Karthikeyan</b>, founder, India. Data engineer, web &amp; app developer (B.Tech ECE, 2024). He builds the approval-gated AI employees SanRemes AI Solutions runs on — and installs the same system for clients worldwide: WhatsApp automation, AI agents, CRM, websites, apps and data pipelines.</p>
 <p style="margin-bottom:0"><a href="founder.html" style="color:var(--accent2);font-weight:700">Founder portfolio — experience, projects &amp; toolkit →</a></p></div>
 <div class="card"><h3>Start with a free audit</h3><p>Tell us how enquiries reach you today. In 15 minutes we'll show exactly where leads leak and what fixing it costs — fixed price, no obligation.</p>
@@ -210,13 +252,27 @@ details{background:var(--card);border:1px solid var(--border);border-radius:var(
 </div></div>
 </div></section>
 
+
+<section id="audit"><div class="wrap split">
+<div><h2>Free 15-minute audit</h2>
+<p class="lede" style="margin-bottom:14px">Tell us how enquiries reach you today. We reply with where leads leak and a fixed price to fix it — no obligation, no spam.</p>
+<p class="note">This form opens your own email app with the message pre-filled. Nothing is sent to a server. See our <a href="privacy.html" style="color:var(--accent2);font-weight:700">privacy notice</a>.</p></div>
+<form class="card" id="audit-form">
+<div class="field"><label>Business name</label><input id="a-biz" required autocomplete="organization"></div>
+<div class="field"><label>Business type</label><select id="a-type"><option>Clinic / healthcare</option><option>Real estate</option><option>Home services / trades</option><option>E-commerce / D2C</option><option>Coaching / education</option><option>Agency (white-label)</option><option>Other</option></select></div>
+<div class="field"><label>Enquiries per day (approx.)</label><input id="a-enq" type="number" min="0" placeholder="e.g. 20"></div>
+<div class="field"><label>Biggest repetitive job</label><textarea id="a-job" rows="2" placeholder="e.g. replying to WhatsApp price enquiries after 8pm"></textarea></div>
+<div class="field"><label>Country / city</label><input id="a-loc" autocomplete="country-name"></div>
+<button class="btn btn-green" type="submit" style="width:100%">Email my free audit request</button>
+</form></div></section>
 <footer><div class="wrap foot">
 <div><b style="color:var(--text)">SanRemes AI Solutions</b><br>India · Serving businesses worldwide<br>AI automation for any department · WhatsApp/voice agents · CRM · Web &amp; app development · Data · Cron bots<br><a href="mailto:kumarsanthosh2743@gmail.com">kumarsanthosh2743@gmail.com</a></div>
 <div class="socials">
-<a href="https://www.instagram.com/sanremes.app/">Instagram</a><a href="https://www.linkedin.com/company/sanremesai/">LinkedIn</a><a href="https://www.youtube.com/@sanremesai">YouTube</a><a href="https://github.com/SanthoshKumar020/SanRemes">GitHub</a><a href="founder.html">Founder</a><a href="investors.html">Investors</a>
+<a href="https://www.instagram.com/sanremes.app/">Instagram</a><a href="https://www.linkedin.com/company/sanremesai/">LinkedIn</a><a href="https://www.youtube.com/@sanremesai">YouTube</a><a href="https://github.com/SanthoshKumar020/SanRemes">GitHub</a><a href="founder.html">Founder</a><a href="investors.html">Investors</a><a href="privacy.html">Privacy</a>
 </div>
 <div>© 2026 SanRemes AI Solutions · Prices ex-GST · Platform fees paid direct by client</div>
 </div></footer>
+<script src="assets/site.js?v=28dec" defer></script>
 <script src="llm/chat.js?v=svc28dec" defer></script>
 </body>
 </html>

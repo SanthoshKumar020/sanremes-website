@@ -1,0 +1,27 @@
+# SanRemes AI Solutions
+
+> India-based AI automation company serving businesses worldwide. One founder plus AI employees. Approval-gated: nothing sends, posts or pays without human approval. No fabricated clients or results; pre-revenue founding stage with founding-client pricing.
+
+## Hero offer
+- Lead-Reply System: WhatsApp Business API lead-to-appointment for clinics and real-estate teams. Instant reply, qualification, CRM capture, appointment/site-visit booking, reminders, human handoff. ₹24,999 setup + ₹3,999/month care (founding clients). 14-day pilot ₹9,999 credited toward setup. Live in 7–10 days. Official WhatsApp API, opt-in only; client owns number, accounts and data.
+
+## Services
+- WhatsApp automation, AI agents, CRM setup + automation, web development (₹19,999–₹29,999), app development (₹49,999+), data engineering, chat + email support automation (₹29,999 + ₹7,999/month, pilot ₹14,999 credited), college project guidance (mini ₹1,999; final-year ₹6,999–₹9,999), custom AI employee pilot (₹14,999 / 14 days credited).
+- 175 catalogued cron-bot / AI-agent services across 19 categories: https://santhoshkumar020.github.io/sanremes-website/services.html
+- International pricing (USD/GBP/EUR) on request. 50% advance, 50% on go-live. Platform fees paid by client directly in their own name.
+
+## Product
+- SanRemes desktop app (Windows): approval-gated AI employees, free local LLM built from scratch (small specialist, not a ChatGPT replacement), 322 bot role templates (templates, not live bots), Hermes Studio. Pro ₹399/month India, £19 UK, €19 Europe, $19 rest; 14-day trial; checkout opening soon. https://github.com/SanthoshKumar020/SanRemes
+
+## Pages
+- Home: https://santhoshkumar020.github.io/sanremes-website/
+- Services: https://santhoshkumar020.github.io/sanremes-website/services.html
+- Founder: https://santhoshkumar020.github.io/sanremes-website/founder.html
+- Investors: https://santhoshkumar020.github.io/sanremes-website/investors.html
+- Privacy: https://santhoshkumar020.github.io/sanremes-website/privacy.html
+
+## Contact
+- Email: kumarsanthosh2743@gmail.com (subject AUDIT for a free 15-minute audit)
+- Instagram: https://www.instagram.com/sanremes.app/
+- LinkedIn: https://www.linkedin.com/company/sanremesai/
+- YouTube: https://www.youtube.com/@sanremesai
